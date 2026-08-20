@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAOUZI NEXUS | ENTERPRISE DASHBOARD</title>
+    
+    <!-- 🛡️ ZERO-TRUST FIREWALL (Content Security Policy) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #00f2ff; --bg: #050505; --panel: rgba(0, 242, 255, 0.05); }
+        body { background: var(--bg); color: #fff; font-family: 'Share Tech Mono', monospace; margin: 0; padding: 40px; overflow-x: hidden; }
+        
+        /* 3D Background */
+        #webgl-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; }
+        
+        .dashboard { max-width: 1200px; margin: 0 auto; display: grid; gap: 30px; position: relative; z-index: 10; }
+        .panel { 
+            background: var(--panel); border: 1px solid rgba(0, 242, 255, 0.2); 
+            padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.3s;
+        }
+        .panel:hover { border-color: var(--primary); transform: translateY(-5px); }
+        h1 { color: var(--primary); text-transform: uppercase; border-bottom: 2px solid var(--primary); padding-bottom: 15px; font-size: 2.5rem; letter-spacing: 5px; }
+        h3 { color: #ffd700; border-bottom: 1px dashed #333; padding-bottom: 10px; margin-bottom: 20px; }
+        
+        .status-box p { margin: 15px 0; font-size: 1.1rem; }
+        #status, #db-status { font-weight: bold; }
+        .error-log { color: #ff0055; font-size: 0.9rem; }
+        pre { background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; color: #0f0; overflow-x: auto; border-left: 3px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div id="webgl-container"></div>
+
+    <div class="dashboard">
+        <header>
+            <h1>NEXUS COMMAND CENTER</h1>
+            <p style="color: #aaa; letter-spacing: 2px;">SECURE SERVERLESS ARCHITECTURE v1.0</p>
+        </header>
+        
+        <div class="panel status-box">
+            <h3>[SYSTEM TELEMETRY]</h3>
+            <p>> Database Link: <span id="db-status" style="color: #888;">Initializing...</span></p>
+            <p>> Auto-Heal Core: <span id="status" style="color: #0f0;">Active & Monitoring</span></p>
+        </div>
+
+        <div class="panel">
+            <h3>[SECURE DATA STREAM]</h3>
+            <div id="data-container" style="color: #888;">Awaiting database payload...</div>
+        </div>
+    </div>
+
+    <!-- 3D Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- DB Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
